@@ -27,7 +27,18 @@ The suite checks registration errors and duplicates, rejected credentials, sessi
 
 ## Browser checks
 
-For automated public-page checks, install the optional Python Playwright package in a test environment. Use an installed Chrome or Edge, or install Playwright's Firefox or WebKit binary with `python -m playwright install firefox webkit`. With the test site running, use `python tests/browser.py http://127.0.0.1:8000 chrome`. The last argument also accepts `msedge`, `firefox` or `webkit`. The script checks six public pages at 14 widths and exercises a filtered menu with touch input.
+Install the optional Python package with `python -m pip install playwright` in a test environment. Run the checks against the local server with an installed Chrome or Edge channel, or install the Playwright browser builds.
+
+```sh
+python -m playwright install chromium firefox webkit
+python tests/browser.py http://127.0.0.1:8000 chrome
+```
+
+The last argument accepts `chrome`, `msedge`, `chromium`, `firefox` or `webkit`. The suite measures horizontal overflow on six public pages and the price preview at 14 widths from 320 to 2560 pixels, plus 844 by 390 and 1024 by 768 landscape viewports. It checks heading counts, keyboard and touch card controls, reduced-motion behavior, JavaScript exceptions and console errors.
+
+To include signed-in pages, set `COFFEE_TEST_STAFF_EMAIL` and `COFFEE_TEST_STAFF_PASSWORD` in the test process to a staff account from your disposable installation. The browser signs in, checks the staff desk, both management pages, table booking and activity, then signs out and verifies the protected-page redirect.
+
+### Manual checks
 
 - Open Home, then Menu. Check that navigation, filters and search fit at narrow widths. Use a real touch input or touch emulation to open a card and follow its customization link. With a keyboard, focus a card and press Enter to open it and Escape to close it.
 - Pause and resume the banner. Enable reduced motion and check for a static poster. Disable JavaScript and confirm that the menu, card details and forms remain usable.
