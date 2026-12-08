@@ -8,7 +8,7 @@ $ErrorActionPreference = 'Stop'
 $project = Split-Path $PSScriptRoot -Parent
 $public = Join-Path $project 'public'
 if (!(Test-Path -LiteralPath (Join-Path $project 'config/database.local.php'))) {
-    throw 'Set up config/database.local.php first. See README.md > Run locally.'
+    throw 'Set up config/database.local.php first. See the installation instructions in README.md.'
 }
 $phpExe = (Get-Command $Php -CommandType Application -ErrorAction Stop).Source
 $settings = @()

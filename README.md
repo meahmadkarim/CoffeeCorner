@@ -4,9 +4,9 @@
 
 Coffee Corner is a full-stack café application developed for a university project in Naryn, Kyrgyzstan. A visitor can browse the menu and price a customized drink. Customers can then sign in to order pickup or reserve a table, and staff can follow the same order from preparation to collection. Prices are in Kyrgyz som (KGS), payment is due at pickup, and the café runs on Bishkek time.
 
-[Open the visual preview](https://coffeecorner-kg.vercel.app/) for a tour of the interface. The local PHP installation below includes accounts, orders, table bookings and event registration.
+Start with the [installation instructions](#run-the-full-application) to try the complete customer and staff workflows. For a quick tour, browse the application screenshots below.
 
-![Menu with the latte banner, category filters, search and drink cards](docs/screenshots/menu.png)
+![Menu with the latte banner, category filters, search and drink cards](docs/screenshots/menu.webp)
 
 ## What you can do
 
@@ -18,7 +18,7 @@ Coffee Corner is a full-stack café application developed for a university proje
 
 ![An open Americano card beside the photographic Cappuccino and Caramel Macchiato cards](docs/screenshots/menu-card.webp)
 
-More screens: [Home](docs/screenshots/index.png) · [Mobile menu](docs/screenshots/mobile-menu.png) · [Drink customization](docs/screenshots/drink.png) · [Sign-in](docs/screenshots/login.png)
+Browse more screens, including [Home](docs/screenshots/index.webp) · [Mobile menu](docs/screenshots/mobile-menu.webp) · [Drink customization](docs/screenshots/drink.png) · [Sign-in](docs/screenshots/login.webp)
 
 ## Implementation
 
@@ -28,6 +28,8 @@ More screens: [Home](docs/screenshots/index.png) · [Mobile menu](docs/screensho
 | Application | PHP page controllers share session handling, input validation, pricing and PDO queries. The server calculates the amount due when the customer confirms an order. |
 | Storage | MySQL or MariaDB with InnoDB tables, foreign keys and uniqueness constraints for accounts, order requests, table bookings and event signups. |
 | Development and testing | PHP development server or Apache, optional PowerShell launcher, PHP smoke checks, Python HTTP acceptance tests, optional Playwright browser tests and GitHub Actions. |
+
+GitHub counts the PHP templates as PHP. Their HTML is rendered on the server. The stylesheet, browser scripts and SQL schema are maintained in separate files.
 
 See [Architecture](ARCHITECTURE.md) for the checkout lifecycle and database relationships.
 
@@ -89,4 +91,8 @@ With the sample menu loaded and the local server running, run `php tests/smoke.p
 
 **Ahmad Karim** maintains this portfolio repository. His commits added the animated menu hero and interactive drink cards, improved keyboard navigation and account forms, and extended validation and regression coverage. [GitHub profile](https://github.com/meahmadkarim) · [Contribution history](https://github.com/meahmadkarim/CoffeeCorner/commits/main/?author=meahmadkarim)
 
-Coffee Corner was developed collaboratively by Ahmad Karim, Maahnoor Rajan and Zulfiqar Ali for Web and Internet Technologies at UCA Naryn. This repository preserves the team’s commit history. No project license has been added.
+Coffee Corner was developed collaboratively by Ahmad Karim, Maahnoor Rajan and Zulfiqar Ali for Web and Internet Technologies at UCA Naryn. This repository preserves the team’s commit history.
+
+## License
+
+This repository does not include a project license.
