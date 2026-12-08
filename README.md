@@ -1,33 +1,47 @@
 # Coffee Corner
 
-![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-555b84) ![Database](https://img.shields.io/badge/SQL-MySQL%20%7C%20MariaDB-36667c) ![Frontend](https://img.shields.io/badge/Frontend-HTML%20%C2%B7%20CSS%20%C2%B7%20JavaScript-765040)
+![PHP](https://img.shields.io/badge/PHP-8.1%2B-555b84) ![Database](https://img.shields.io/badge/SQL-MySQL%20%7C%20MariaDB-36667c) ![Frontend](https://img.shields.io/badge/Frontend-HTML%20%C2%B7%20CSS%20%C2%B7%20JavaScript-765040) [![Backend smoke tests](https://github.com/meahmadkarim/CoffeeCorner/actions/workflows/backend.yml/badge.svg)](https://github.com/meahmadkarim/CoffeeCorner/actions/workflows/backend.yml)
 
-Coffee Corner is a university café project in Naryn, Kyrgyzstan. Customers can price a drink before signing in, place an order for pickup, or choose a table for an hour. Staff use the same site to manage orders, bookings, drinks and events. Prices are in Kyrgyz som (KGS), pickup and reservation times use the Bishkek time zone, and payment is due at pickup.
+Coffee Corner is a full-stack café application developed for a university project in Naryn, Kyrgyzstan. A visitor can browse the menu and price a customized drink. Customers can then sign in to order pickup or reserve a table, and staff can follow the same order from preparation to collection. Prices are in Kyrgyz som (KGS), payment is due at pickup, and the café runs on Bishkek time.
 
-![Coffee Corner menu with a latte banner, drink filters and photographic drink cards](docs/screenshots/menu.png)
+[Open the visual preview](https://coffeecorner-kg.vercel.app/) for a tour of the interface. The local PHP installation below includes accounts, orders, table bookings and event registration.
 
-## Using the café
+![Menu with the latte banner, category filters, search and drink cards](docs/screenshots/menu.png)
 
-- **Browse the menu.** Search by drink name or choose Coffee or Tea. Flip a card with a mouse, touch or keyboard to see its description and customize it. The steam animation has a pause button and a still-image fallback for reduced motion.
-- **Order a drink.** Choose size, milk, syrup, temperature, sugar, espresso and topping. Review a server-calculated total for one to five cups. Signed-in customers can confirm an immediate or scheduled pickup, follow its status and cancel a placed order.
-- **Earn rewards.** Collected cups earn 10, 20 or 25 tokens by size. Redeem tokens in blocks of 50 for a 50 KGS discount. Cancelling an eligible order restores the redeemed tokens.
-- **Reserve or attend.** Signed-in customers can book a table for one to six people, on the hour from 09:00 through 17:00. Visitors can reserve an event seat by name and email while capacity remains.
-- **Run the café.** Staff advance the pickup queue, check bookings by day, manage the drink catalogue, publish events and view guest lists.
+## What you can do
 
-The hosted [visual preview](https://coffeecorner-kg.vercel.app/) demonstrates the interface. Use the PHP application below for accounts, orders and reservations.
+- **Explore the menu.** Search by drink name, filter coffee or tea, and flip a card using a mouse, keyboard or touch. Steam rises above the cup in the menu banner. A pause button and reduced-motion poster give visitors control over playback.
+- **Order pickup.** Customize size, milk, syrup, temperature, sugar, espresso and topping for one to five cups. Review the calculated price, choose immediate or scheduled pickup, and track the order in My activity.
+- **Use loyalty rewards.** Each collected cup earns 10, 20 or 25 tokens according to size. Customers can redeem 50 tokens for 50 KGS off and recover redeemed tokens when cancelling an eligible order.
+- **Book a table or event.** Customers choose a table for one to six people for an hour, from 09:00 through 17:00. Event guests can reserve a seat by name and email while capacity remains.
+- **Operate the café.** Staff manage the drink catalogue, advance the pickup queue, check reservations by day, publish events and review guest lists.
 
-## Run locally
+![An open Americano card beside the photographic Cappuccino and Caramel Macchiato cards](docs/screenshots/menu-card.webp)
 
-Install Git, PHP 8.1 or later with PDO MySQL, and MySQL 8.0.16+ or MariaDB 10.4+. PHP needs a writable session directory. The application uses native HTML forms, CSS, JavaScript and SQL. There is no package-install or frontend build step.
+More screens: [Home](docs/screenshots/index.png) · [Mobile menu](docs/screenshots/mobile-menu.png) · [Drink customization](docs/screenshots/drink.png) · [Sign-in](docs/screenshots/login.png)
 
-1. Clone the team repository and enter its directory.
+## Implementation
+
+| Layer | Implementation |
+| --- | --- |
+| Presentation | PHP templates render HTML. A shared stylesheet handles responsive layouts and 3D transforms. Browser JavaScript adds card interaction, scroll entrances and media controls. |
+| Application | PHP page controllers share session handling, input validation, pricing and PDO queries. The server calculates the amount due when the customer confirms an order. |
+| Storage | MySQL or MariaDB with InnoDB tables, foreign keys and uniqueness constraints for accounts, order requests, table bookings and event signups. |
+| Development and testing | PHP development server or Apache, optional PowerShell launcher, PHP smoke checks, Python HTTP acceptance tests, optional Playwright browser tests and GitHub Actions. |
+
+See [Architecture](ARCHITECTURE.md) for the checkout lifecycle and database relationships.
+
+## Run the full application
+
+1. Install Git, PHP 8.1+ with PDO MySQL, and MySQL 8.0.16+ or MariaDB 10.4+. Start the database service. PHP needs a writable session directory. The application has no Composer or npm install step.
+2. Clone this repository.
 
    ```sh
-   git clone https://github.com/MaahnoorRajan/CoffeeCorner.git
+   git clone https://github.com/meahmadkarim/CoffeeCorner.git
    cd CoffeeCorner
    ```
 
-2. From the project root, open a MySQL client as a database administrator. Create an empty database and import the schema once. It includes sample drinks and café tables.
+3. From the project root, open the MySQL client as a database administrator. Create the database, import the seed catalogue and tables, and grant a local application account access. Replace the password placeholder before running the SQL.
 
    ```sql
    CREATE DATABASE coffee_corner CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -37,36 +51,42 @@ Install Git, PHP 8.1 or later with PDO MySQL, and MySQL 8.0.16+ or MariaDB 10.4+
    GRANT SELECT, INSERT, UPDATE, DELETE ON coffee_corner.* TO 'coffee_app'@'localhost';
    ```
 
-3. Copy `config/database.example.php` to `config/database.local.php`. Set the password to the one chosen above and adjust the PDO DSN if the database uses a different host or port. Git ignores the local file.
-4. Start the development server from the repository root.
+4. Copy `config/database.example.php` to `config/database.local.php`. Set the chosen password and adjust the host or port in the DSN if needed. Git ignores this file.
+5. Start PHP from the project root and open [the local homepage](http://127.0.0.1:18764/).
 
    ```sh
    php -S 127.0.0.1:18764 -t public
    ```
 
-   Open [Coffee Corner on localhost](http://127.0.0.1:18764/). On Windows, `./scripts/start-local.ps1` also starts the server and accepts a PHP executable via `-Php`. For Apache, set the document root to `public/` so configuration and SQL files stay outside the web root.
-5. Select **Sign in → Create an account**. To try staff features, register a separate test account, then promote that account in the local database and sign in again.
+   On Windows, `./scripts/start-local.ps1` accepts a PHP executable via `-Php`. For Apache, use `public/` as the document root.
+6. Under **Sign in**, select **Create an account**. To test the staff interface, register a separate local account, run the following in the database, then sign in again.
 
    ```sql
    UPDATE users SET role = 'staff' WHERE email = '<your-local-staff-email>';
    ```
 
-Existing installations can apply the relevant SQL updates in `database/` for pickup times, room tables, events, loyalty and the expanded catalogue. A fresh schema already includes them. The optional CLI script `php database/seed-customers.php` creates fictional local customers and prints their generated credentials once.
+A fresh installation uses only `database/schema.sql`. The other SQL files update earlier installations. The optional CLI command `php database/seed-customers.php` creates fictional local customers and prints their generated credentials once.
 
-## Project guide
+## Repository layout
 
-| Path | Contents |
-| --- | --- |
-| `public/` | PHP page controllers and templates, stylesheet, JavaScript, drink photos and hero media |
-| `includes/` | PDO connection, session and form helpers, pricing, shared layout and drink cards |
-| `config/` | Database configuration template |
-| `database/` | Schema, SQL updates and local sample data |
-| `tests/` | PHP HTTP smoke checks and Python multi-user acceptance tests |
-| `scripts/` | Windows development-server launcher |
-| `docs/` | Implementation report and application screenshots |
+```text
+public/              PHP routes, CSS and browser JavaScript
+  images/            Drink photos, menu video and poster
+includes/            Shared layout, drink cards, pricing, sessions and queries
+config/              Database configuration example
+database/            Schema, incremental SQL updates and sample data
+scripts/             Windows development-server launcher
+tests/               HTTP, multi-user and browser tests
+docs/                Screenshots and course implementation report
+.github/workflows/   MariaDB integration checks and screenshot capture
+```
 
-See the [implementation report](docs/report.md) for request flow and table relationships, the [testing guide](TESTING.md) for repeatable checks, and the [mobile menu](docs/screenshots/mobile-menu.png) for the narrow-screen layout.
+## Verification
 
-## Contributors
+With the sample menu loaded and the local server running, run `php tests/smoke.php http://127.0.0.1:18764`. For registration, checkout, booking conflicts, event capacity and staff operations, run the multi-user tests against a disposable database. The [testing guide](TESTING.md) includes setup, commands and cross-browser checks.
 
-Ahmad Karim ([@meahmadkarim](https://github.com/meahmadkarim)), Maahnoor Rajan ([@MaahnoorRajan](https://github.com/MaahnoorRajan)) and Zulfiqar Ali ([@zulfiqaralixoono-png](https://github.com/zulfiqaralixoono-png)) developed Coffee Corner for Web and Internet Technologies at UCA Naryn. The [official team repository](https://github.com/MaahnoorRajan/CoffeeCorner) retains the shared contribution history.
+## Maintainer and contributors
+
+**Ahmad Karim** maintains this portfolio repository. His commits added the animated menu hero and interactive drink cards, improved keyboard navigation and account forms, and extended validation and regression coverage. [GitHub profile](https://github.com/meahmadkarim) · [Contribution history](https://github.com/meahmadkarim/CoffeeCorner/commits/main/?author=meahmadkarim)
+
+Coffee Corner was developed collaboratively by Ahmad Karim, Maahnoor Rajan and Zulfiqar Ali for Web and Internet Technologies at UCA Naryn. This repository preserves the team’s commit history. No project license has been added.

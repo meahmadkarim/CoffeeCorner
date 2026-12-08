@@ -53,4 +53,4 @@ PHP lists future published events, accepts guest registrations and provides an a
 
 Follow the [installation instructions](../README.md). The Windows PHP service uses port 18764. Continuous integration uses a freshly imported MariaDB database. It exercises HTTP checkout, scheduled pickup, token redemption and refunds, reservations and staff operations, including event publishing and signup.
 
-For screenshots of the tested revision, open its [GitHub Actions run](https://github.com/MaahnoorRajan/CoffeeCorner/actions/workflows/backend.yml) and download **coffee-corner-screenshots**. The archive includes the homepage, desktop and mobile menus, drink builder, review, reservations, activity, login and staff pages.
+For screenshots of the tested revision, open its [GitHub Actions run](https://github.com/meahmadkarim/CoffeeCorner/actions/workflows/backend.yml) and download **coffee-corner-screenshots**. The archive includes the homepage, desktop and mobile menus, drink builder, review, reservations, activity, login and staff pages.
