@@ -4,7 +4,7 @@
 
 Coffee Corner is a full-stack café application developed for a university project in Naryn, Kyrgyzstan. A visitor can browse the menu and price a customized drink. Customers can then sign in to order pickup or reserve a table, and staff can follow the same order from preparation to collection. Prices are in Kyrgyz som (KGS), payment is due at pickup, and the café runs on Bishkek time.
 
-Start with the [installation instructions](#run-the-full-application) to try the complete customer and staff workflows. For a quick tour, browse the application screenshots below.
+Browse the menu, filter drinks and price a custom order in the [live Vercel preview](https://coffeecorner-kg.vercel.app/index.html). For customer accounts, pickup orders, reservations, event registration and staff tools, follow the [PHP and database installation instructions](#run-the-full-application).
 
 ![Menu with the latte banner, category filters, search and drink cards](docs/screenshots/menu.webp)
 
